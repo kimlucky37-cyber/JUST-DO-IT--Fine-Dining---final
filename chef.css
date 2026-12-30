@@ -1,0 +1,786 @@
+
+/* ================= Google Fonts ================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+
+/* ================= 사용자 정의 변수 ================= */
+
+:root {
+
+    /* 폰트 */
+
+    --font-title: 'Playfair Display', serif;
+    --font-nav: 'Playfair Display', 'Noto Sans KR', sans-serif;
+    --font-body: 'Noto Sans KR', sans-serif;
+
+    /* 색상 */
+
+    --color-brand: #FFFFFF;
+    --color-nav: #FFFFFF;
+
+    --color-background: #151310;
+    --color-text: #f5efe6;
+    --color-gold: #c9a66b;
+    --color-point: #F2C94C;
+
+    --color-description: #ccc3b7;
+    --color-subtext: #b5ab9d;
+
+    --color-card: #201c17;
+    --color-border: #554633;
+}
+
+
+/* ================= 공통 설정 ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 auto;
+    min-height: 100dvh;
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+
+    font-family: var(--font-body);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* ================= 상단 고정 헤더 ================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.92);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    padding: 26px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* 브랜드 이름 */
+
+.brand-name {
+    color: var(--color-brand);
+    text-decoration: none;
+
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+}
+
+
+/* 상단 메뉴 */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+
+    gap: 44px;
+}
+
+.main-nav a {
+    color: var(--color-nav);
+    text-decoration: none;
+
+    font-family: var(--font-nav);
+    font-size: 1.08rem;
+    font-weight: 500;
+
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+
+/* 메뉴 마우스 오버 */
+
+.main-nav a:hover {
+    border-bottom-color: #F2C94C;
+    opacity: 0.85;
+}
+
+
+/* 현재 페이지 강조 */
+
+.main-nav a.current-page {
+    border-bottom-color: #F2C94C;
+}
+
+
+/* ================= 메인 영역 ================= */
+
+main {
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+
+/* ================= 페이지 제목 ================= */
+
+.intro {
+    text-align: center;
+}
+
+.intro p {
+    color: var(--color-gold);
+
+    font-family: var(--font-title);
+    font-size: 13px;
+
+    letter-spacing: 4px;
+}
+
+.intro h1 {
+    font-family: var(--font-title);
+
+    letter-spacing: 5px;
+    margin: 10px 0;
+}
+
+.intro span {
+    color: #aaa198;
+    font-size: 16px;
+}
+
+
+/* ================= 총괄 주방장 및 소믈리에 ================= */
+
+.executive,
+.sommelier {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 50px 0;
+}
+
+
+/* 총괄 주방장 및 소믈리에 이미지 */
+
+.executive img,
+.sommelier img {
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 1px solid var(--color-gold);
+}
+
+
+/* 인물 설명 영역 */
+
+.description {
+    min-width: 0;
+}
+
+
+/* 직책 구분 */
+
+.category {
+    color: var(--color-gold);
+
+    font-family: var(--font-title);
+    font-size: 13px;
+
+    letter-spacing: 3px;
+}
+
+
+/* 인물 이름 */
+
+.description h2 {
+    font-family: var(--font-title);
+    margin: 10px 0;
+}
+
+
+/* 인물 직책 */
+
+.description h3 {
+    color: var(--color-gold);
+
+    font-size: 18px;
+    font-weight: normal;
+}
+
+
+/* 구분선 */
+
+.description hr {
+    width: 60px;
+
+    border: none;
+    border-top: 1px solid var(--color-gold);
+
+    margin: 25px 0;
+}
+
+
+/* 인물 소개 */
+
+.description p {
+    color: var(--color-description);
+}
+
+.description .category {
+    color: var(--color-gold);
+}
+
+.description ul {
+    padding-left: 20px;
+    margin-top: 20px;
+
+    color: var(--color-subtext);
+}
+
+
+/* ================= 셰프 소개 ================= */
+
+.chefs {
+    text-align: center;
+
+    padding: 80px 0;
+    margin: 50px 0;
+
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chefs > h2 {
+    font-family: var(--font-title);
+    font-size: 40px;
+
+    letter-spacing: 3px;
+    margin: 10px 0 40px;
+}
+
+
+/* 셰프 목록 */
+
+.chef-list {
+    display: flex;
+    justify-content: space-between;
+}
+
+
+/* 셰프 카드 */
+
+.chef-card {
+    flex: 1;
+    min-width: 0;
+
+    background-color: var(--color-card);
+    border: 1px solid #493c2b;
+
+    padding: 15px;
+
+    transition: 0.3s;
+}
+
+
+/* 셰프 이미지 */
+
+.chef-card img {
+    display: block;
+
+    width: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* 셰프 이름 */
+
+.chef-card h3 {
+    font-family: var(--font-title);
+    font-size: 24px;
+
+    margin-top: 15px;
+}
+
+
+/* 셰프 직책 */
+
+.chef-card h4 {
+    color: var(--color-gold);
+
+    font-family: var(--font-title);
+    font-weight: normal;
+}
+
+
+/* 셰프 설명 */
+
+.chef-card p {
+    font-size: 14px;
+    color: var(--color-subtext);
+
+    margin: 15px 0;
+}
+
+
+/* 셰프 카드 마우스 오버 */
+
+.chef-card:hover {
+    transform: translateY(-8px);
+
+    border-color: var(--color-gold);
+    background-color: #29231c;
+}
+
+
+/* ================= 소믈리에 ================= */
+
+.sommelier {
+    margin-bottom: 70px;
+}
+
+
+/* ================= 하단 영역 ================= */
+
+footer {
+    text-align: center;
+
+    background-color: #0d0c0a;
+    border-top: 1px solid var(--color-gold);
+
+    padding: 40px 20px;
+}
+
+footer h2 {
+    color: var(--color-brand);
+
+    font-family: var(--font-title);
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+}
+
+footer p {
+    color: #999188;
+    font-size: 13px;
+
+    margin-top: 8px;
+}
+
+
+/* ================= 모바일 (수정 부분) ================= */
+
+@media (width < 768px) {
+
+    /* 상단 고정 헤더 */
+
+    .site-header {
+        flex-direction: column;
+        justify-content: center;
+
+        padding: 15px 10px;
+        gap: 10px;
+    }
+
+    .brand-name {
+        font-size: 1.3rem;
+    }
+
+    .main-nav {
+        width: 100%;
+
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 8px 12px;
+    }
+
+    .main-nav a {
+        font-size: 0.8rem;
+        letter-spacing: 0;
+    }
+
+
+    /* 메인 영역 */
+
+    main {
+        width: 100%;
+        padding: 0 20px;
+    }
+
+
+    /* 페이지 제목 */
+
+    .intro {
+        padding: 50px 0;
+    }
+
+    .intro h1 {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+
+    .intro p {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .intro span {
+        font-size: 14px;
+    }
+
+
+    /* 총괄 주방장 및 소믈리에 */
+
+    .executive,
+    .sommelier {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 25px;
+        padding: 30px 0;
+    }
+
+
+    /* 총괄 주방장 및 소믈리에 이미지 */
+
+    .executive img,
+    .sommelier img {
+        width: 100%;
+        max-width: 400px;
+
+        height: auto;
+
+        object-fit: contain;
+        object-position: center;
+
+        margin: 0 auto;
+    }
+
+
+    /* 인물 설명 영역 */
+
+    .description {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .description h2 {
+        font-size: 28px;
+    }
+
+    .description p,
+    .description li {
+        font-size: 14px;
+    }
+
+
+    /* 소믈리에 사진 상단 배치 */
+
+    .sommelier img {
+        order: -1;
+    }
+
+
+    /* 셰프 소개 */
+
+    .chefs {
+        padding: 40px 0;
+        margin: 30px 0;
+    }
+
+    .chefs > h2 {
+        font-size: 28px;
+    }
+
+
+    /* 셰프 세로 배치 및 중앙 정렬 */
+
+    .chef-list {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 25px;
+    }
+
+
+    /* 셰프 카드 최대 크기 설정 */
+
+    .chef-card {
+        flex: none;
+
+        width: 100%;
+        max-width: 350px;
+
+        padding: 15px;
+    }
+
+
+    /* 셰프 이미지 잘림 방지 */
+
+    .chef-card img {
+        display: block;
+
+        width: 100%;
+        height: auto;
+
+        aspect-ratio: auto;
+
+        object-fit: contain;
+        object-position: center;
+    }
+
+
+    /* 셰프 이름 및 소개 */
+
+    .chef-card h3 {
+        font-size: 22px;
+    }
+
+    .chef-card h4 {
+        font-size: 16px;
+    }
+
+    .chef-card p {
+        font-size: 13px;
+    }
+
+
+    /* 모바일 카드 이동 효과 제거 */
+
+    .chef-card:hover {
+        transform: none;
+    }
+
+
+    /* 소믈리에 하단 여백 */
+
+    .sommelier {
+        margin-bottom: 40px;
+    }
+
+
+    /* 하단 영역 */
+
+    footer {
+        padding: 30px 15px;
+    }
+
+    footer h2 {
+        font-size: 20px;
+    }
+
+    footer p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* ================= 태블릿 ================= */
+
+@media (min-width: 768px) {
+
+    /* 상단 고정 헤더 */
+
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+
+        padding: 20px 30px;
+    }
+
+    .brand-name {
+        font-size: 1.4rem;
+    }
+
+    .main-nav {
+        gap: 24px;
+    }
+
+    .main-nav a {
+        font-size: 0.9rem;
+    }
+
+
+    /* 메인 영역 */
+
+    main {
+        width: 90%;
+        padding: 0 30px;
+    }
+
+
+    /* 페이지 제목 */
+
+    .intro {
+        padding: 80px 0;
+    }
+
+    .intro h1 {
+        font-size: 44px;
+    }
+
+
+    /* 총괄 주방장 및 소믈리에 */
+
+    .executive,
+    .sommelier {
+        flex-direction: row;
+        justify-content: center;
+
+        gap: 30px;
+    }
+
+    .executive img,
+    .sommelier img {
+        width: 45%;
+        height: 400px;
+    }
+
+    .description {
+        flex: 1;
+    }
+
+    .description h2 {
+        font-size: 32px;
+    }
+
+
+    /* 셰프 소개 */
+
+    .chef-list {
+        flex-direction: row;
+        justify-content: center;
+
+        gap: 20px;
+    }
+
+    .chef-card {
+        flex: 1;
+    }
+
+    .chef-card img {
+        height: 250px;
+    }
+
+    .chef-card h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* ================= PC ================= */
+
+@media (min-width: 1024px) {
+
+    /* 상단 고정 헤더 - 팀 공통 CSS */
+
+    .site-header {
+        padding: 26px 60px;
+    }
+
+    .brand-name {
+        font-size: 1.75rem;
+    }
+
+    .main-nav {
+        gap: 44px;
+    }
+
+    .main-nav a {
+        font-size: 1.08rem;
+    }
+
+
+    /* 메인 영역 */
+
+    main {
+        width: 100%;
+        max-width: 1340px;
+
+        padding: 40px 70px;
+    }
+
+
+    /* 페이지 제목 */
+
+    .intro {
+        padding: 100px 0;
+    }
+
+    .intro h1 {
+        font-size: 56px;
+    }
+
+
+    /* 총괄 주방장 및 소믈리에 */
+
+    .executive,
+    .sommelier {
+        flex-direction: row;
+
+        gap: 60px;
+    }
+
+    .executive img,
+    .sommelier img {
+        width: 45%;
+        height: 480px;
+    }
+
+    .description {
+        flex: 1;
+    }
+
+    .description h2 {
+        font-size: 40px;
+    }
+
+
+    /* 셰프 소개 */
+
+    .chef-list {
+        flex-direction: row;
+        gap: 30px;
+    }
+
+    .chef-card {
+        flex: 1;
+    }
+
+    .chef-card img {
+        height: 340px;
+    }
+
+    .chef-card h3 {
+        font-size: 24px;
+    }
+
+}

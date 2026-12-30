@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINE DINING MAINVIEW</title>
+    <!-- 변환된 순수 CSS 파일 -->
+    <link rel="stylesheet" href="./index.css">
+    <!-- 기존에 사용 중이던 커스텀 CSS 파일이 있다면 아래처럼 함께 연결하세요 -->
+    <!-- <link rel="stylesheet" href="existing_custom.css"> -->
+</head>
+
+<body>
+    <!-- ================= 상단 고정 헤더 ================= -->
+    <header class="site-header">
+        <a href="index.html" target="_self" class="brand-name">FINE DINING</a>
+
+        <nav class="main-nav">
+            <a href="index.html" target="_self" class="current-page">Home</a>
+            <a href="chef.html" target="_self">Chef</a>
+            <a href="menu.html" target="_self">Menu</a>
+            <a href="reservation.html" target="_self">Reservation</a>
+            <a href="location.html" target="_self">Location</a>
+        </nav>
+    </header>
+
+    <!-- ================= 메인 영역 (수직 배치) ================= -->
+    <main class="main-vertical-layout">
+
+        <!-- 1. 상단 캐러셀 섹션 (기존 가로 배치 유지) -->
+        <section class="carousel-wrapper">
+            <!-- 왼쪽 버튼 영역 -->
+            <div class="btn-area prev-area">
+                <button type="button" class="carousel-btn prev" id="prevBtn" aria-label="이전 슬라이드">&#8249;</button>
+            </div>
+
+            <div class="carousel-screen">
+                <div class="carousel-container" id="carouselTrack">
+                    <div class="carousel">
+                        <img alt="1"
+                            src="https://ik.imagekit.io/mzvcziurc/Dining_Main_Background(1).png?updatedAt=1798439085518">
+                    </div>
+                    <div class="carousel">
+                        <img alt="2"
+                            src="https://ik.imagekit.io/mzvcziurc/Dining_Main_Background(2).png?updatedAt=1798439083301"
+                            loading="lazy">
+                    </div>
+                    <div class="carousel">
+                        <img alt="3"
+                            src="https://ik.imagekit.io/mzvcziurc/Dining_Main_Background(3).png?updatedAt=1798443511562"
+                            loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 오른쪽 버튼 영역 -->
+            <div class="btn-area next-area">
+                <button type="button" class="carousel-btn next" id="nextBtn" aria-label="다음 슬라이드">&#8250;</button>
+            </div>
+        </section>
+
+        <!-- 이동된 수상이력 섹션 (캐러셀 아래 수직 배치) -->
+        <section>
+            <div class="awards-container">
+                <p class="awards-subtitle">
+                    Awards &amp; Recognition
+                </p>
+
+                <div class="awards-grid">
+                    <!-- 수상 1 -->
+                    <div class="premier main_font_color">
+                        <div class="emblem">
+                            ★★
+                        </div>
+                        <h3 class="premier_Description font-serif">MICHELIN Guide</h3>
+                        <p class="premier_YearText">
+                            2024 – 2026 Two Michelin Stars
+                        </p>
+                    </div>
+
+                    <!-- 수상 2 -->
+                    <div class="premier main_font_color">
+                        <div class="emblem">
+                            TOP 50
+                        </div>
+                        <h3 class="premier_Description font-serif">
+                            Asia’s 50 Best Restaurants
+                        </h3>
+                        <p class="premier_YearText">No. 14 in 2026</p>
+                    </div>
+
+                    <!-- 수상 3 -->
+                    <div class="premier main_font_color">
+                        <div class="base2 premier_1000">
+                            1000
+                        </div>
+                        <h3 class="premier_Description font-serif">LA LISTE</h3>
+                        <p class="premier_YearText">World’s Best Restaurant Selection 2026</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 기본 레스토랑 정보 -->
+            <div class="awards-secondary">
+                <div class="base5 awards-secondary-inner">
+                    <!-- 레스토랑 정보 -->
+                    <div>
+                        <h2 class="awards-secondary-title">L&#146;ATELIER SEOUL
+                        </h2>
+                        <p class="awards-secondary-desc">
+                            lunch 12:00 – 15:00 <br>
+                            Dinner 18:00 – 22:00 (Closed on Monday)<br>
+                            서울특별시 중구 소공로 00
+                        </p>
+                    </div>
+
+                    <!-- 수상이력 리스트 -->
+                    <div class="base4 awards-awards-list">
+                        <div class="premier_list order">
+                            <span class="badge-stars">★★★</span>
+                            <div>
+                                <p class="awards-secondary-desc">MICHELIN Guide<br>Seoul 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="premier_list border">
+                            <span class="badge-wine">WINE</span>
+                            <div>
+                                <p class="awards-secondary-desc">Wine Spectator<br>Best of Award of Excellence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= 하단 영역 ================= -->
+
+    <footer>
+
+        <h2>FINE DINING</h2>
+
+        <p>Exceptional Food, Exceptional People.</p>
+
+        <p>
+            Copyright &copy; 2026 FINE DINING.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

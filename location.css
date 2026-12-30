@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #151310;
+  color: #f5efe6;
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 26px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  color: #FFFFFF;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.main-nav a {
+  color: #FFFFFF;
+  font-family: 'Playfair Display', 'Noto Sans KR', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover,
+.main-nav a.current-page {
+  border-bottom-color: #F2C94C;
+}
+
+.loc-wrap {
+  width: 1080px;
+  max-width: 92%;
+  margin: 48px auto 72px;
+}
+
+.loc-top {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.loc-tag {
+  color: #F2C94C;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+.loc-top h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-top: 8px;
+}
+
+.loc-map {
+  border: 1px solid #57534e;
+  background-color: #1c1917;
+  margin-bottom: 20px;
+}
+
+.loc-map iframe {
+  display: block;
+  width: 100%;
+  height: 410px;
+  border: 0;
+}
+
+.loc-boxes {
+  display: flex;
+  gap: 18px;
+}
+
+.loc-box {
+  flex: 1;
+  background-color: #1c1917;
+  border: 1px solid #57534e;
+  padding: 22px 24px;
+}
+
+.loc-box h2 {
+  font-family: 'Playfair Display', serif;
+  color: #F2C94C;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.loc-box p {
+  color: #d6d3d1;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.loc-box b {
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.loc-box a:hover {
+  color: #F2C94C;
+  text-decoration: underline;
+}
+
+footer {
+  text-align: center;
+  background-color: #0d0c0a;
+  border-top: 1px solid #F2C94C;
+  padding: 40px 20px;
+}
+
+footer h2 {
+  color: #FFFFFF;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+}
+
+footer p {
+  color: #999188;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px 10px;
+    gap: 10px;
+  }
+
+  .brand-name {
+    font-size: 1.3rem;
+  }
+
+  .main-nav {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+
+  .main-nav a {
+    font-size: 0.8rem;
+    letter-spacing: 0;
+  }
+
+  .loc-wrap {
+    margin: 32px auto 52px;
+  }
+
+  .loc-top h1 {
+    font-size: 30px;
+  }
+
+  .loc-boxes {
+    flex-direction: column;
+  }
+
+  .loc-map iframe {
+    height: 300px;
+  }
+}

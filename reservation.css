@@ -1,0 +1,521 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 상단 고정 header ############################################# */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --font-title: 'Playfair Display', serif;
+    --font-nav: 'Playfair Display', 'Noto Sans KR', sans-serif;
+    --color-brand: #FFFFFF;
+    /* 좌측 상단 가게 이름 색상 */
+    --color-nav: #FFFFFF;
+    /* 우측 상단 다른 페이지 이동 링크 색상 */
+}
+
+.site-header {
+    /* ▼ 상단이 화면에 계속 고정되어 따라 내려오게 만드는 핵심 코드 3줄 ▼ */
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.92);
+
+    /* ▼ 상단 헤더 아래의 줄 나눔 선을 만드는 코드 ▼ */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    padding: 26px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-name {
+    color: var(--color-brand);
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+}
+
+.main-nav a {
+    color: var(--color-nav);
+    text-decoration: none;
+    font-family: var(--font-title);
+    font-size: 1.08rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.main-nav a:hover {
+    border-bottom-color: #F2C94C;
+    opacity: 0.85;
+}
+
+.main-nav a.current-page {
+    border-bottom-color: #F2C94C;
+}
+
+
+/* reservation main ################################################ */
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    overflow-x: clip;
+    background-color: rgb(0, 0, 0);
+
+    font-family: var(--font-nav);
+}
+
+/* 날짜, 시간 입력 칸 기본 표시가 보이게 배경 white */
+/* focus 시 표시 */
+input {
+    margin-left: 5px;
+    background-color: #ffffff;
+}
+
+/* input이랑 button 에 폰트가 잘 안먹는 느낌?  */
+input,
+button {
+    font-family: inherit;
+}
+
+
+input:focus {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 6px rgba(189, 210, 245, 0.25);
+}
+
+
+/* 골드 계열: #fcd34d / #F2C94C 를 주로 사용*/
+h3 {
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+
+    color: #fcd34d;
+}
+
+
+/* 상단 화면 꾸미기 ================================================ */
+/* 이미지 삽입 */
+.reservation-darkimage {
+    /* background-image: url('https://ik.imagekit.io/mzvcziurc/Dining_Main_Background.png'); */
+    background-image: url(./images/Dining_Main_Background.png);
+    background-position: -10px -100px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+
+    padding-top: 50px;
+    padding-bottom: 15px;
+}
+
+/* 이미지 살짝 어둡게 */
+.reservation-darkimage::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 0;
+}
+
+/* 텍스트는 선명하게 유지하려고 위로 올리기 */
+.reservation-start {
+    position: relative;
+    z-index: 1;
+}
+
+.reservation-start p {
+    text-align: center;
+    margin-bottom: 40px;
+    color: rgb(255, 255, 255, 0.7);
+    font-size: small;
+}
+
+/* 세로 선 */
+.scroll-line {
+    display: block;
+    width: 2px;
+    height: 40px;
+    margin: 40px auto 15px;
+    background: #aa8f61;
+    text-decoration: none;
+}
+
+
+/* ============ 좁은 화면 기준으로 설계 -> 수직 나열 =============*/
+h1,
+h2,
+.reservation-mainform {
+    width: 100%;
+    margin: 0 auto;
+
+    /* 화면 여백 */
+    padding: 20px 30px 15px;
+
+    box-sizing: border-box;
+    color: white;
+    text-align: center;
+
+    position: relative;
+}
+
+h1,
+h2 {
+    color: #ffffff;
+    margin-top: 50px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+
+.reservation-start h1 {
+    /* width: 100%; */
+    font-size: 3.5rem;
+}
+
+p em {
+    font-size: 12px;
+    color: rgb(255, 255, 255, 0.7);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+}
+
+
+.Information,
+.modal-open h3 {
+    font-family: var(--font-nav);
+}
+
+
+.reservation-mainform fieldset {
+    margin: 0 auto;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 50px;
+
+    background-color: rgb(15, 15, 15);
+    border-color: #aa8f61;
+    border-width: 1px;
+    border-style: double;
+}
+
+.reservation-mainform fieldset:hover {
+    border-color: #fcd34d;
+    background-color: rgb(20, 20, 20);
+}
+
+.reservation-mainform article fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.reservation-mainform section:nth-of-type(1) fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.reservation-mainform section:nth-of-type(2) fieldset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.reservation-mainform aside label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    text-align: center;
+    vertical-align: middle;
+}
+
+.reservation-mainform aside em {
+    flex-wrap: wrap;
+    word-break: keep-all;
+}
+
+
+
+/* 최하단 예약 진행하기(input) 표시============================ */
+
+#reservation-progress,
+.modal-open,
+#modal-close {
+    display: none;
+}
+
+
+.progress-btn {
+    color: #fff;
+    padding: 5px;
+
+    display: flex;
+    border: 1px solid rgb(255, 255, 255);
+
+    width: 120px;
+    height: 52px;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 30px;
+    line-height: 50px;
+}
+
+
+.progress-btn:hover {
+    background-color: rgb(24, 24, 24);
+    color: #fcd34d;
+    border: 3px solid #fcd34d;
+    transform: scale(110%);
+}
+
+
+/* 모달 (checked 될 때 뜨게) ======================================= */
+/* 체크될 때 뒷배경을 투명도 있는 검정으로 표시 */
+#reservation-progress:checked+label+div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    background-color: rgb(0, 0, 0, 0.8);
+
+    /* 예약 페이지 최상단 이미지에 검정 오버레이땜에 z-index 값을 높임 */
+    z-index: 5;
+}
+
+
+/* fieldset = 모달창으로 선명하게 보이게 설정 */
+#reservation-progress:checked+label+div fieldset {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: fixed;
+    width: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 5px double #fcd34d;
+    border-radius: 20px;
+    background-color: rgb(0, 0, 0);
+    color: #fff;
+    padding-bottom: 10px;
+}
+
+/* button 이 기본 스타일이 있어서 디자인을 통일했어요 */
+.btn {
+    display: flex;
+    justify-content: center;
+    justify-items: center;
+    align-items: center;
+
+    width: 100px;
+    height: 40px;
+    padding: 0 10px;
+    vertical-align: middle;
+    margin: 10px;
+
+    border: 2px solid #fcd34d;
+    border-radius: 10px;
+
+    background-color: white;
+    color: black;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 38px;
+    box-sizing: border-box;
+}
+
+
+.close-btn:hover,
+.submit-btn:hover {
+    background-color: #fcd34d;
+}
+
+
+.modal-open p {
+    margin-bottom: 25px;
+}
+
+
+/* 반응형 ==================================================== */
+
+/* 모바일 */
+@media (width < 768px) {
+
+    /* 상단 고정 헤더 */
+    .site-header {
+        flex-direction: column;
+        justify-content: center;
+
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .brand-name {
+        font-size: 1.3rem;
+    }
+
+    .main-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+
+        gap: 12px;
+    }
+
+    .main-nav a {
+        font-size: 0.8rem;
+    }
+
+    /* 좁은 화면 글씨 잘 나오게 */
+    .reservation-start h1 {
+        margin-top: 0;
+        margin-bottom: 0;
+        width: 100%;
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+}
+
+
+
+/* 태블릿*/
+@media (min-width: 768px) {
+
+    /* 상단 고정 헤더 */
+    .site-header {
+        flex-direction: row;
+        justify-content: space-between;
+
+        padding: 20px 30px;
+    }
+
+    .brand-name {
+        font-size: 1.4rem;
+    }
+
+    .main-nav {
+        gap: 24px;
+    }
+
+    .main-nav a {
+        font-size: 0.9rem;
+    }
+
+
+    /* 메뉴 */
+    .reservation-mainform section:nth-of-type(1) fieldset {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+}
+
+
+
+/* PC */
+@media (min-width: 1024px) {
+
+    /* 상단 고정 헤더 */
+    .site-header {
+        padding: 26px 60px;
+    }
+
+    .brand-name {
+        font-size: 1.75rem;
+    }
+
+    .main-nav {
+        gap: 44px;
+    }
+
+    .main-nav a {
+        font-size: 1.08rem;
+    }
+
+
+    /* 예약 정보 */
+    .reservation-mainform article fieldset {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
+        gap: 40px 10px;
+    }
+
+    /* 차량 */
+    .reservation-mainform section:nth-of-type(2) fieldset {
+        flex-direction: row;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    /* 모달창 버튼 수직 배치*/
+    .modal-content {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 20px;
+    }
+
+}
+
+
+
+/* footer 영역 #################################################### */
+
+footer {
+    text-align: center;
+
+    background-color: #0d0c0a;
+    border-top: 1px solid #c9a66b;
+
+    padding: 40px 0 30px;
+}
+
+footer h3 {
+    color: var(--color-brand);
+    font-family: var(--font-title);
+
+    letter-spacing: 0.15em;
+    margin-top: 0;
+}
+
+footer p {
+    color: #999188;
+    font-size: 12px;
+    margin-top: 8px;
+}

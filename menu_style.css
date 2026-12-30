@@ -1,0 +1,371 @@
+/* =========================================================
+   ★ 폰트 불러오기 및 설정 구역 (여기서 폰트를 수동 변경하세요) ★
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  /* 다른 폰트로 바꾸고 싶다면 위 @import 주소를 바꾸고, 아래 따옴표 안의 폰트 이름만 수정하세요 */
+  --font-body: 'Noto Sans KR', sans-serif;
+  /* 기본 본문 / 설명 / 코스명 폰트 */
+  --font-title: 'Playfair Display', serif;
+  /* 가게 이름(PAINVIEW) / MENU 제목 폰트 */
+  --font-nav: 'Playfair Display', 'Noto Sans KR', sans-serif;
+  /* 우측 상단 메뉴 폰트 */
+
+  --color-brand: #FFFFFF;
+  /* 좌측 상단 가게 이름 색상 */
+  --color-nav: #FFFFFF;
+  /* 우측 상단 다른 페이지 이동 링크 색상 */
+  --color-main-title: #F2C94C;
+  /* MENU 메인 제목 색상 */
+  --color-course-title: #F2C94C;
+  /* A코스, B코스, C코스 제목 색상 */
+  --color-price: #FFFFFF;
+  /* 코스 가격 색상 */
+  --color-origin: #F2C94C;
+  /* 원산지 및 알레르기 안내 색상 */
+  --color-desc: #FFFFFF;
+  /* 코스 설명 글씨 색상 */
+}
+
+/* ================= 기본 초기화 및 전체 검은 배경 ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+
+/* ================= 상단 고정 헤더 ================= */
+.site-header {
+  /* ▼ 상단이 화면에 계속 고정되어 따라 내려오게 만드는 핵심 코드 3줄 ▼ */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.92);
+
+  /* ▼ 상단 헤더 아래의 줄 나눔 선을 만드는 코드 ▼ */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  padding: 26px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  color: var(--color-brand);
+  text-decoration: none;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  white-space: nowrap;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.main-nav a {
+  color: var(--color-nav);
+  text-decoration: none;
+  font-family: var(--font-nav);
+  font-size: 1.08rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.main-nav a:hover {
+  border-bottom-color: #F2C94C;
+  opacity: 0.85;
+}
+
+.main-nav a.current-page {
+  border-bottom-color: #F2C94C;
+}
+
+/* ================= 상단 인트로 영역 ================= */
+.menu-intro {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px 60px;
+  background-color: #000000;
+}
+
+.intro-sub {
+  color: #FFFFFF;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+  opacity: 0.85;
+}
+
+.menu-main-title {
+  color: var(--color-main-title);
+  font-family: var(--font-title);
+  font-size: 4.5rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin-bottom: 28px;
+}
+
+.intro-desc {
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 70px;
+}
+
+.scroll-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.scroll-guide span {
+  color: #F2C94C;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 55px;
+  background-color: #F2C94C;
+  opacity: 0.7;
+}
+
+/* ================= 본문: 코스 목록 ================= */
+.course-section {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 120px 40px 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 200px;
+}
+
+.course-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 75px;
+}
+
+/* ================= 이미지 영역 (500x500 빈 공간 없이 꽉 채움) ================= */
+.course-image {
+  width: 500px;
+  height: 500px;
+  flex-shrink: 0;
+  background-color: #0d0d0d;
+  border: 1px solid rgba(242, 201, 76, 0.25);
+
+  /* ★ 빈 공간 없이 500x500 칸을 꽉 채우도록 cover로 변경 ★ */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  /* 사진의 정중앙을 기준으로 맞춰줌 */
+}
+
+/* ★ 이미지 파일 지정 영역 ★ */
+.course-a-img {
+  background-image: url('images/course_a.jpg');
+}
+
+.course-b-img {
+  background-image: url('images/course_b.jpg');
+}
+
+.course-c-img {
+  background-image: url('images/course_c.jpg');
+}
+
+/* ================= 코스 텍스트 정보 영역 ================= */
+.course-info {
+  flex: 1;
+  padding-top: 12px;
+}
+
+.course-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: nowrap;
+  gap: 28px;
+  margin-bottom: 14px;
+}
+
+.course-title {
+  color: var(--color-course-title);
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.course-price {
+  color: var(--color-price);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* ================= 원산지 및 알레르기 안내 ================= */
+.origin-dropdown {
+  margin-bottom: 34px;
+}
+
+.origin-btn {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-origin);
+  font-size: 0.98rem;
+  font-weight: 500;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(242, 201, 76, 0.5);
+  user-select: none;
+  transition: opacity 0.25s ease;
+}
+
+.origin-btn::-webkit-details-marker {
+  display: none;
+}
+
+.origin-btn:hover {
+  opacity: 0.8;
+}
+
+.origin-btn .arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.origin-dropdown[open] .origin-btn .arrow {
+  transform: rotate(180deg);
+}
+
+.origin-content {
+  margin-top: 16px;
+  padding: 20px 24px;
+  background-color: #0e0c07;
+  border: 1px solid rgba(242, 201, 76, 0.45);
+  border-left: 3px solid #F2C94C;
+  color: var(--color-desc);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.origin-heading {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.origin-content ul {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.origin-content li {
+  margin-bottom: 4px;
+}
+
+.allergy-text {
+  padding-top: 10px;
+  border-top: 1px solid rgba(242, 201, 76, 0.25);
+  font-size: 0.88rem;
+}
+
+/* ================= 코스 설명 ================= */
+.course-desc {
+  color: var(--color-desc);
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.95;
+}
+
+.course-desc p {
+  margin-bottom: 14px;
+}
+
+.course-desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* ================= 하단 푸터 ================= */
+.site-footer {
+  /* ▼ 하단 푸터 위의 줄 나눔 선을 만드는 코드 ▼ */
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  padding: 70px 24px;
+  text-align: center;
+  background-color: #000000;
+}
+
+.footer-brand {
+  color: #FFFFFF;
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 12px;
+}
+
+.footer-copy {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+}
+
+/* ================= 반응형 ================= */
+@media (max-width: 1050px) {
+  .site-header {
+    padding: 20px 28px;
+  }
+
+  .main-nav {
+    gap: 24px;
+  }
+
+  .course-item {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .course-image {
+    max-width: 100%;
+  }
+
+  .course-info {
+    width: 100%;
+    max-width: 600px;
+  }
+}
